@@ -87,14 +87,14 @@ def get_divisors(n):
 
 print(get_divisors(2))
 
-def get_sum(divisors):
+def sum_of_divisors(divisors):
     sum = 0
     for num in divisors:
         sum += num
     return sum
 
 def is_perfect(n):
-    res = get_sum(get_divisors(get_sum(get_divisors(n))))
+    res = sum_of_divisors(get_divisors(sum_of_divisors(get_divisors(n))))
     if res == n * 2: return True
     else: return False
 
@@ -107,3 +107,24 @@ while len(perfects) < 5:
 
 print(perfects)
     
+# How old is the captain?
+
+import datetime
+def get_digits(n):
+    digits = []
+
+    while n > 0:
+        digits.append(n % 10)
+        n = n // 10
+    return digits
+
+year = 2024
+while (len(get_divisors(year)) != 8) or 7 not in get_digits(year):
+    year -= 1
+print(datetime.date.today().year - year, " years old the captain.")
+
+# Chessboard
+    
+
+
+
